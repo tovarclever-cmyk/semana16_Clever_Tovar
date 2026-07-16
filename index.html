@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Gastos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="eyebrow">Libro de cuentas</p>
+      <h1>Gestor de Gastos</h1>
+    </div>
+    <nav class="nav-tabs" aria-label="Filtrar por categoría">
+      <button class="tab-btn is-active" data-categoria="todas" type="button">Todas</button>
+      <button class="tab-btn" data-categoria="Alimentación" type="button">Alimentación</button>
+      <button class="tab-btn" data-categoria="Transporte" type="button">Transporte</button>
+      <button class="tab-btn" data-categoria="Vivienda" type="button">Vivienda</button>
+      <button class="tab-btn" data-categoria="Salud" type="button">Salud</button>
+      <button class="tab-btn" data-categoria="Educación" type="button">Educación</button>
+      <button class="tab-btn" data-categoria="Entretenimiento" type="button">Entretenimiento</button>
+      <button class="tab-btn" data-categoria="Otros" type="button">Otros</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel-registro" aria-labelledby="titulo-registro">
+      <h2 id="titulo-registro">Registrar gasto</h2>
+
+      <form id="form-gasto" novalidate>
+        <div class="campo">
+          <label for="descripcion">Descripción</label>
+          <input type="text" id="descripcion" name="descripcion" placeholder="Ej. Almuerzo, pasaje, recibo de luz" autocomplete="off">
+          <span class="error" id="error-descripcion" role="alert"></span>
+        </div>
+
+        <div class="campo">
+          <label for="monto">Monto (S/)</label>
+          <input type="number" id="monto" name="monto" placeholder="0.00" step="0.01" min="0" autocomplete="off">
+          <span class="error" id="error-monto" role="alert"></span>
+        </div>
+
+        <div class="campo">
+          <label for="categoria">Categoría</label>
+          <select id="categoria" name="categoria">
+            <option value="" disabled selected>Seleccionar categoría</option>
+            <option value="Alimentación">Alimentación</option>
+            <option value="Transporte">Transporte</option>
+            <option value="Vivienda">Vivienda</option>
+            <option value="Salud">Salud</option>
+            <option value="Educación">Educación</option>
+            <option value="Entretenimiento">Entretenimiento</option>
+            <option value="Otros">Otros</option>
+          </select>
+          <span class="error" id="error-categoria" role="alert"></span>
+        </div>
+
+        <div class="campo">
+          <label for="fecha">Fecha</label>
+          <input type="date" id="fecha" name="fecha">
+          <span class="error" id="error-fecha" role="alert"></span>
+        </div>
+
+        <button type="submit" class="btn-registrar">Registrar gasto</button>
+      </form>
+    </section>
+
+    <section class="panel-resumen" aria-labelledby="titulo-resumen">
+      <h2 id="titulo-resumen">Resumen</h2>
+
+      <div class="ticket-total">
+        <span class="ticket-label">Total gastado</span>
+        <span class="ticket-monto" id="total-general">S/ 0.00</span>
+      </div>
+
+      <ul class="lista-categorias" id="lista-totales-categoria" aria-label="Total por categoría"></ul>
+    </section>
+
+    <section class="panel-listado" aria-labelledby="titulo-listado">
+      <h2 id="titulo-listado">Historial de gastos</h2>
+      <p class="vacio" id="mensaje-vacio">Todavía no hay gastos registrados. Usa el formulario para agregar el primero.</p>
+      <ul class="lista-gastos" id="lista-gastos"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Gestor de Gastos &mdash; Proyecto integrador, Estándares de codificación.</p>
+  </footer>
+
+  <script src="js/validaciones.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pruebas.js"></script>
+</body>
+</html>
